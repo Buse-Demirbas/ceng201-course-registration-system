@@ -92,5 +92,45 @@ public class Main {
 // Print the remaining records in the stack
         System.out.println("\n--- Remaining Drop Stack ---");
         dropStack.printStack();
+
+
+        System.out.println("\n=== TASK 4: UNIVERSITY SYSTEM INTEGRATION TEST ===");
+
+        UniversitySystem system = new UniversitySystem();
+
+        // Add 10 students to the system.
+        system.addStudent(new Student(240444050, "Buse Demirbaş", "Computer Engineering", 3.10, 48));
+        system.addStudent(new Student(240444039, "Zeynep Ece Özaslan", "Computer Engineering", 3.45, 45));
+        system.addStudent(new Student(240446021, "Arda Öztekin", "Software Engineering", 4.00, 60));
+        system.addStudent(new Student(240444049, "Ferzan Özkan", "Computer Engineering", 3.72, 52));
+        system.addStudent(new Student(240446017, "Mehmet Uryan", "Software Engineering", 2.85, 38));
+        system.addStudent(new Student(240331015, "Dila Terzi", "Aviation Management", 3.90, 56));
+        system.addStudent(new Student(210445011, "Özlem Uyar", "Computer Engineering", 2.65, 35));
+        system.addStudent(new Student(230444404, "Anıl Öztürk", "Software Engineering", 3.25, 42));
+        system.addStudent(new Student(240444055, "Verda Göçer", "Computer Engineering", 3.60, 50));
+        system.addStudent(new Student(240446030, "Esra Usta", "Software Engineering", 2.95, 40));
+
+        // Add 5 registration requests to the queue.
+        system.addRegistrationRequest(new RegistrationRequest(240444050, "CENG201", 1735250201L));
+        system.addRegistrationRequest(new RegistrationRequest(240446021, "SENG211", 1735250202L));
+        system.addRegistrationRequest(new RegistrationRequest(240444049, "EEE205", 1735250203L));
+        system.addRegistrationRequest(new RegistrationRequest(240446017, "MAT201", 1735250204L));
+        system.addRegistrationRequest(new RegistrationRequest(240331015, "MAT221", 1735250205L));
+
+        // Add 2 course drop records to the stack.
+        system.addDropRecord(new DropRecord(240446021, "SENG211", 1735250301L));
+        system.addDropRecord(new DropRecord(240444050, "CENG201", 1735250302L));
+
+        // Process 4 registration requests from the queue.
+        System.out.println("\n--- Processing 4 Registration Requests ---");
+
+        for (int i = 1; i <= 4; i++) {
+            RegistrationRequest processed = system.processRegistrationRequest();
+            System.out.println("Processed request " + i + ": " + processed);
+        }
+
+        // Print the current state of the system.
+        system.printSystemSummary();
+
     }
 }
