@@ -82,4 +82,23 @@ public class StudentList {
             current = current.next;
         }
     }
+
+    // Converts the linked list into an array without modifying the original nodes.
+    public Student[] toArray() {
+        int count = 0;
+        StudentNode current = head;
+        while (current != null) {
+            count++;
+            current = current.next;
+        }
+
+        Student[] result = new Student[count];
+        current = head;
+        int index = 0;
+        while (current != null) {
+            result[index++] = current.data;
+            current = current.next;
+        }
+        return result;
+    }
 }
