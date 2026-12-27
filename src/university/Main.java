@@ -67,5 +67,30 @@ public class Main {
         System.out.println("\n--- Remaining Queue ---");
         System.out.println("Remaining size: " + queue.size());
         queue.printQueue();
+
+        System.out.println("\n=== TASK 3: DROP STACK TEST SCENARIO ===");
+
+// Create the LIFO stack for dropped course records
+        DropStack dropStack = new DropStack();
+
+// Push 5 drop records onto the stack
+        dropStack.push(new DropRecord(250444039, "CENG201", 1735250101L));
+        dropStack.push(new DropRecord(240446021, "SENG211", 1735250102L));
+        dropStack.push(new DropRecord(240444049, "EEE205",  1735250103L));
+        dropStack.push(new DropRecord(240446017, "MAT201",  1735250104L));
+        dropStack.push(new DropRecord(240444050, "CENG201", 1735250105L));
+
+// Inspect the top record without removing it
+        System.out.println("\n--- Top Record (peek) ---");
+        System.out.println("Peek: " + dropStack.peek());
+
+// Pop 2 records in LIFO order
+        System.out.println("\n--- Popping 2 Records (LIFO) ---");
+        System.out.println("Popped 1: " + dropStack.pop());
+        System.out.println("Popped 2: " + dropStack.pop());
+
+// Print the remaining records in the stack
+        System.out.println("\n--- Remaining Drop Stack ---");
+        dropStack.printStack();
     }
 }
