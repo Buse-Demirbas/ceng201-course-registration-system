@@ -38,5 +38,34 @@ public class Main {
 // Print the final state of the student list
         System.out.println("\n--- Final Student List ---");
         studentList.printList();
+
+        System.out.println("\n=== TASK 2: REGISTRATION QUEUE TEST SCENARIO ===");
+
+// Create the FIFO queue for pending course registration requests
+        RegistrationQueue queue = new RegistrationQueue();
+
+// Enqueue 8 requests with student IDs, course codes, and timestamps
+        queue.enqueue(new RegistrationRequest(250444039, "CENG201", 1735250001L));
+        queue.enqueue(new RegistrationRequest(240446021, "SENG211", 1735250002L));
+        queue.enqueue(new RegistrationRequest(240444049, "EEE205",  1735250003L));
+        queue.enqueue(new RegistrationRequest(240446017, "MAT201",  1735250004L));
+        queue.enqueue(new RegistrationRequest(240331015, "MAT221",  1735250005L));
+        queue.enqueue(new RegistrationRequest(240444050, "CENG201", 1735250006L));
+        queue.enqueue(new RegistrationRequest(210445011, "SENG211", 1735250007L));
+        queue.enqueue(new RegistrationRequest(230444404, "EEE205",  1735250008L));
+
+// Show all queued requests before dequeuing
+        System.out.println("\n--- Initial Queue After Adding 8 Requests ---");
+        queue.printQueue();
+
+// Process the first 3 requests in FIFO order
+        System.out.println("\n--- Processing (Dequeuing) 3 Requests ---");
+        System.out.println("Dequeued 1: " + queue.dequeue());
+        System.out.println("Dequeued 2: " + queue.dequeue());
+        System.out.println("Dequeued 3: " + queue.dequeue());
+
+        System.out.println("\n--- Remaining Queue ---");
+        System.out.println("Remaining size: " + queue.size());
+        queue.printQueue();
     }
 }
